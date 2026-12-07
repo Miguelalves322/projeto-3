@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saída de Dados e Consola em JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+            line-height: 1.6;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .caixa {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        button:hover {
+            background-color: #003d82;
+        }
+        #zona-resultado {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-left: 4px solid #0056b3;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Saída de Dados em JavaScript</h1>
+    <p>Clica nos botões abaixo para testar diferentes formas de mostrar informação ao utilizador ou ao programador.</p>
+
+    <!-- 1. Saída diretamente na página HTML -->
+    <div class="caixa">
+        <h2>1. Alterar conteúdo HTML (<code>innerHTML</code>)</h2>
+        <p>Ideal para mostrar resultados diretamente na página sem a recarregar.</p>
+        <button onclick="mostrarNaPagina()">Escrever na Página</button>
+        <div id="zona-resultado">O resultado vai aparecer aqui...</div>
+    </div>
+
+    <!-- 2. Saída em janela de alerta -->
+    <div class="caixa">
+        <h2>2. Janela de Alerta (<code>window.alert</code>)</h2>
+        <p>Mostra uma caixa de diálogo que exige que o utilizador clique em "OK".</p>
+        <button onclick="mostrarAlerta()">Mostrar Alerta</button>
+    </div>
+
+    <!-- 3. Saída na Consola do Navegador -->
+    <div class="caixa">
+        <h2>3. Consola do Navegador (<code>console</code>)</h2>
+        <p>Usado pelos programadores para testar código e detetar erros. Prime <strong>F12</strong> (ou botão direito > Inspecionar) e abre o separador <strong>Consola / Console</strong>.</p>
+        <button onclick="testarConsola()">Enviar Mensagens para a Consola</button>
+    </div>
+
+    <script>
+        // Mensagem automática assim que a página carrega
+        console.log("Página carregada com sucesso! A consola está pronta.");
+
+        // Função 1: Escreve dentro de um elemento HTML usando o seu ID
+        function mostrarNaPagina() {
+            let mensagem = "Olá! Este texto foi inserido via JavaScript usando innerHTML.";
+            document.getElementById("zona-resultado").innerHTML = mensagem;
+        }
+
+        // Função 2: Abre um pop-up de aviso no navegador
+        function mostrarAlerta() {
+            window.alert("Isto é uma saída de dados através de um alerta!");
+        }
+
+        // Função 3: Demonstra os vários tipos de saída na consola
+        function testarConsola() {
+            let aluno = "Grupo 1";
+            let nota = 20;
+
+            console.log("Mensagem normal (log): Olá, " + aluno + "!");
+            console.info("Informação (info): A nota prevista é " + nota + ".");
+            console.warn("Aviso (warn): Atenção, isto é apenas um teste de aviso.");
+            console.error("Erro (error): Exemplo de como aparece um erro na consola.");
+            
+            // Também é possível mostrar dados em formato de tabela
+            console.table([
+                { Método: "innerHTML", OndeAparece: "Na página web" },
+                { Método: "alert()", OndeAparece: "Numa janela pop-up" },
+                { Método: "console.log()", OndeAparece: "Na consola (F12)" }
+            ]);
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saída de Dados e Consola em JavaScript</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <h1>Saída de Dados em JavaScript</h1>
+    <p>Clica nos botões abaixo para testar diferentes formas de mostrar informação ao utilizador ou ao programador.</p>
+
+    <!-- 1. Saída diretamente na página HTML -->
+    <div class="caixa">
+        <h2>1. Alterar conteúdo HTML (<code>innerHTML</code>)</h2>
+        <p>Ideal para mostrar resultados diretamente na página sem a recarregar.</p>
+        <button onclick="mostrarNaPagina()">Escrever na Página</button>
+        <div id="zona-resultado">O resultado vai aparecer aqui...</div>
+    </div>
+
+    <!-- 2. Saída em janela de alerta -->
+    <div class="caixa">
+        <h2>2. Janela de Alerta (<code>window.alert</code>)</h2>
+        <p>Mostra uma caixa de diálogo que exige que o utilizador clique em "OK".</p>
+        <button onclick="mostrarAlerta()">Mostrar Alerta</button>
+    </div>
+
+    <!-- 3. Caixa de Confirmação -->
+    <div class="caixa">
+        <h2>3. Caixa de Confirmação (<code>window.confirm</code>)</h2>
+        <p>Faz uma pergunta ao utilizador com opções <strong>OK</strong> (verdadeiro) ou <strong>Cancelar</strong> (falso).</p>
+        <button onclick="pedirConfirmacao()">Testar Confirm</button>
+        <div id="resultado-confirm">A aguardar resposta...</div>
+    </div>
+
+    <!-- 4. Saída na Consola do Navegador -->
+    <div class="caixa">
+        <h2>4. Consola do Navegador (<code>console</code>)</h2>
+        <p>Usado pelos programadores para testar código e detetar erros. Prime <strong>F12</strong> (ou botão direito > Inspecionar) e abre o separador <strong>Consola / Console</strong>.</p>
+        <button onclick="testarConsola()">Enviar Mensagens para a Consola</button>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
